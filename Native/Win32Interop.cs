@@ -223,17 +223,29 @@ public static class Win32Interop
     {
         if (virtualKey == 0) return;
 
+        // Single keys (←, →, Space, Enter) work most reliably in browsers when sent together in one batch
+        if (modifiers == KeyModifiers.None)
+        {
+            var singleDown = new List<INPUT>(1);
+            var singleUp = new List<INPUT>(1);
+            AddKey(virtualKey, singleDown, singleUp, includeScanCode: false);
+            singleDown.AddRange(singleUp);
+            var arr = singleDown.ToArray();
+            SendInput((uint)arr.Length, arr, Marshal.SizeOf<INPUT>());
+            return;
+        }
+
         var modDown = new List<INPUT>(4);
         var modUp = new List<INPUT>(4);
 
-        if (modifiers.HasFlag(KeyModifiers.Ctrl)) AddKey(VK_CONTROL, modDown, modUp);
-        if (modifiers.HasFlag(KeyModifiers.Alt)) AddKey(VK_MENU, modDown, modUp);
-        if (modifiers.HasFlag(KeyModifiers.Shift)) AddKey(VK_SHIFT, modDown, modUp);
-        if (modifiers.HasFlag(KeyModifiers.Win)) AddKey(VK_LWIN, modDown, modUp);
+        if (modifiers.HasFlag(KeyModifiers.Ctrl)) AddKey(VK_CONTROL, modDown, modUp, includeScanCode: true);
+        if (modifiers.HasFlag(KeyModifiers.Alt)) AddKey(VK_MENU, modDown, modUp, includeScanCode: true);
+        if (modifiers.HasFlag(KeyModifiers.Shift)) AddKey(VK_SHIFT, modDown, modUp, includeScanCode: true);
+        if (modifiers.HasFlag(KeyModifiers.Win)) AddKey(VK_LWIN, modDown, modUp, includeScanCode: true);
 
         var keyDown = new List<INPUT>(1);
         var keyUp = new List<INPUT>(1);
-        AddKey(virtualKey, keyDown, keyUp);
+        AddKey(virtualKey, keyDown, keyUp, includeScanCode: true);
 
         if (modDown.Count > 0)
         {
@@ -257,10 +269,10 @@ public static class Win32Interop
         }
     }
 
-    private static void AddKey(ushort vk, List<INPUT> down, List<INPUT> up)
+    private static void AddKey(ushort vk, List<INPUT> down, List<INPUT> up, bool includeScanCode)
     {
         uint ext = IsExtendedKey(vk) ? KEYEVENTF_EXTENDEDKEY : 0;
-        ushort scan = (ushort)MapVirtualKey(vk, 0);
+        ushort scan = includeScanCode ? (ushort)MapVirtualKey(vk, 0) : (ushort)0;
 
         down.Add(new INPUT
         {

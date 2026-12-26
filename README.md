@@ -1,6 +1,6 @@
 # M2MaxRemap
 
-[![Release](https://img.shields.io/github/v/release/filipevieira/M2MaxRemap?color=D9531E&label=Release)](https://github.com/filipevieira/M2MaxRemap/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/github/v/release/filipevieira/M2MaxRemap?color=D9531E&label=Release)](https://github.com/filipevieira/M2MaxRemap/releases/tag/v1.0.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6)](https://github.com/filipevieira/M2MaxRemap)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4)](https://dotnet.microsoft.com/)
@@ -41,12 +41,12 @@ Utilitário **portátil** para Windows criado para personalizar e remapear os bo
 
 ---
 
-## Download (Release v1.0.0)
+## Download (Release v1.0.1)
 
-Baixe o executável portátil pronto na aba **[Releases](https://github.com/filipevieira/M2MaxRemap/releases/tag/v1.0.0)**:
+Baixe o executável portátil pronto na aba **[Releases](https://github.com/filipevieira/M2MaxRemap/releases/tag/v1.0.1)**:
 
 - Arquivo: `M2MaxRemap.exe` (`win-x64` self-contained)
-- **SHA-256 (`v1.0.0`):** `E9D6741818A254439F1CEC11DE9E985445B4B3D8EB6635E4E55F1367948652E7`
+- **SHA-256 (`v1.0.1`):** `0D0BEE132AACF8CC4AA957C4A39DEF67A33E012C9A371569AC67C11552F93179`
 
 Para validar a integridade no PowerShell após baixar:
 ```powershell

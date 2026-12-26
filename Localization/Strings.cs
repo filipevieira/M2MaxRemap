@@ -5,13 +5,15 @@ public static class Strings
     public static string CurrentLanguage { get; set; } = "pt-BR";
     private static bool IsEn => CurrentLanguage.Equals("en", StringComparison.OrdinalIgnoreCase);
 
-    public static string PortableBadge => IsEn ? "v1.0 • Portable" : "v1.0 • Portátil";
+    public static string PortableBadge => IsEn ? "v1.0.1 • Portable" : "v1.0.1 • Portátil";
     public static string HeaderTitle => IsEn ? "Remap mouse buttons" : "Remapear botões do mouse";
     public static string HeaderSubtitle => IsEn
         ? "Customize middle and side buttons (Back / Forward) — with tray profiles or automatic per-app rules."
         : "Personalize os botões do meio e laterais (Voltar / Avançar) — com perfis na bandeja ou automáticos por app.";
     public static string RemappingActive => IsEn ? "Remapping active" : "Remapeamento ativo";
     public static string AddProfileButton => IsEn ? "+ New profile / app" : "+ Novo perfil / app";
+    public static string SaveProfileButton => IsEn ? "Save profile" : "Salvar perfil";
+    public static string SavedProfileToast => IsEn ? "✓ Saved!" : "✓ Salvo!";
     public static string EditProfileButton => IsEn ? "Edit profile" : "Editar perfil";
     public static string DeleteProfileButton => IsEn ? "Delete profile" : "Excluir perfil";
     public static string RecordButton => IsEn ? "Record" : "Gravar";

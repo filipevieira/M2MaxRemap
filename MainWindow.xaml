@@ -509,6 +509,22 @@
                                            FontSize="12" Foreground="#6B7280" Margin="0,2,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="SaveProfileButton"
+                                        Content="Salvar perfil"
+                                        Padding="12,6"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Background="#E6F4EA"
+                                        Foreground="#166534"
+                                        BorderBrush="#BBF7D0"
+                                        BorderThickness="1"
+                                        Cursor="Hand"
+                                        Margin="0,0,8,0"
+                                        Click="SaveProfile_Click">
+                                    <Button.Resources>
+                                        <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                                    </Button.Resources>
+                                </Button>
                                 <Button x:Name="EditProfileButton"
                                         Style="{StaticResource SoftActionButton}"
                                         Content="Editar perfil"

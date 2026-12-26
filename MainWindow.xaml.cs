@@ -88,6 +88,7 @@ public partial class MainWindow : Window
         HeaderSubtitleText.Text = Strings.HeaderSubtitle;
         RemapActiveLabel.Text = Strings.RemappingActive;
         AddProfileBtnText.Text = Strings.AddProfileButton;
+        SaveProfileButton.Content = Strings.SaveProfileButton;
         EditProfileButton.Content = Strings.EditProfileButton;
         DeleteProfileButton.Content = Strings.DeleteProfileButton;
         StartupLabel.Text = Strings.StartWithWindows;
@@ -216,6 +217,20 @@ public partial class MainWindow : Window
             _app.RefreshTrayMenu();
             SyncFromConfig();
         }
+    }
+
+    private void SaveProfile_Click(object sender, RoutedEventArgs e)
+    {
+        ProfileStore.Save(_app.Config);
+        _app.RefreshTrayMenu();
+        SaveProfileButton.Content = Strings.SavedProfileToast;
+        var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        t.Tick += (_, _) =>
+        {
+            t.Stop();
+            SaveProfileButton.Content = Strings.SaveProfileButton;
+        };
+        t.Start();
     }
 
     private void EditProfile_Click(object sender, RoutedEventArgs e)

@@ -29,7 +29,9 @@ public sealed class MediaMonitorService : IDisposable
             foreach (var session in sessions)
             {
                 var info = session.GetPlaybackInfo();
-                if (info?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing)
+                var status = info?.PlaybackStatus;
+                if (status is GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing
+                           or GlobalSystemMediaTransportControlsSessionPlaybackStatus.Paused)
                 {
                     playing = true;
                     try

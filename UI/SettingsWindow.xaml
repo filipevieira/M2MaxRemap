@@ -50,7 +50,7 @@
                             <Border Width="24" Height="24" CornerRadius="6" Background="#D9531E" Margin="0,0,8,0">
                                 <TextBlock Text="M2" Foreground="White" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="M2MaxRemap v1.0.0" FontSize="14" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center"/>
+                            <TextBlock Text="M2MaxRemap v1.0.1" FontSize="14" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock x:Name="AboutDesc"
                                    Text="Utilitário portátil em C# / .NET 8 + WPF para o mouse Monster Airmars M2 MAX, com troca automática por app, detecção de vídeo na aba ativa e controle pela bandeja."

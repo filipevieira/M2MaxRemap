@@ -85,6 +85,11 @@ public sealed class MouseProfile
         "chrome.exe", "msedge.exe", "brave.exe", "firefox.exe", "opera.exe", "vivaldi.exe", "arc.exe"
     };
 
+    private static readonly string[] StreamingSiteKeywords =
+    {
+        "YouTube", "Twitch", "Netflix", "Prime Video", "Disney+", "Vimeo", "Crunchyroll", "Globoplay", "Kick"
+    };
+
     public int MatchScore(string procName, string windowTitle, bool isMediaPlaying, IReadOnlyList<string> playingMediaTitles)
     {
         if (string.IsNullOrWhiteSpace(TargetProcess)) return 0;
@@ -98,18 +103,23 @@ public sealed class MouseProfile
 
         if (RequireMediaPlaying)
         {
-            if (!isMediaPlaying) return 0;
-
-            // For browsers, require that the active tab title matches a currently playing media title
             if (isBrowsers)
             {
-                if (playingMediaTitles.Count == 0 || string.IsNullOrWhiteSpace(windowTitle))
+                if (string.IsNullOrWhiteSpace(windowTitle))
                     return 0;
 
-                bool activeTabIsPlaying = playingMediaTitles.Any(t =>
+                bool matchesMediaTitle = isMediaPlaying && playingMediaTitles.Any(t =>
                     t.Length >= 3 && windowTitle.Contains(t, StringComparison.OrdinalIgnoreCase));
 
-                if (!activeTabIsPlaying) return 0;
+                bool matchesStreamingSite = StreamingSiteKeywords.Any(site =>
+                    windowTitle.Contains(site, StringComparison.OrdinalIgnoreCase));
+
+                if (!matchesMediaTitle && !matchesStreamingSite)
+                    return 0;
+            }
+            else if (!isMediaPlaying)
+            {
+                return 0;
             }
         }
 
