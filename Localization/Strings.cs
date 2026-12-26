@@ -5,7 +5,7 @@ public static class Strings
     public static string CurrentLanguage { get; set; } = "pt-BR";
     private static bool IsEn => CurrentLanguage.Equals("en", StringComparison.OrdinalIgnoreCase);
 
-    public static string PortableBadge => IsEn ? "v1.0.2 • Portable" : "v1.0.2 • Portátil";
+    public static string PortableBadge => IsEn ? "v1.1.0-beta.1 • Portable" : "v1.1.0-beta.1 • Portátil";
     public static string HeaderTitle => IsEn ? "Remap mouse buttons" : "Remapear botões do mouse";
     public static string HeaderSubtitle => IsEn
         ? "Customize middle and side buttons (Back / Forward) — with tray profiles or automatic per-app rules."

@@ -3,9 +3,31 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
+        <!-- Theme brushes (overwritten dynamically by ThemeService) -->
+        <SolidColorBrush x:Key="BgApp" Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BgCardSoft" Color="#F9FAFB"/>
+        <SolidColorBrush x:Key="BgControl" Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="BgHover" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="BgAccentSoft" Color="#FFF3ED"/>
+        <SolidColorBrush x:Key="BgAccentSelected" Color="#FFE8DC"/>
+        <SolidColorBrush x:Key="FgAccent" Color="#C2410C"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="BorderControl" Color="#D1D5DB"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#111827"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#6B7280"/>
+        <SolidColorBrush x:Key="BgDanger" Color="#FEE2E2"/>
+        <SolidColorBrush x:Key="BgDangerHover" Color="#FECACA"/>
+        <SolidColorBrush x:Key="FgDanger" Color="#B91C1C"/>
+        <SolidColorBrush x:Key="BgSuccess" Color="#E6F4EA"/>
+        <SolidColorBrush x:Key="FgSuccess" Color="#166534"/>
+        <SolidColorBrush x:Key="BgBadge" Color="#EEF2FF"/>
+        <SolidColorBrush x:Key="FgBadge" Color="#4338CA"/>
+
         <Style x:Key="ModernComboBoxItem" TargetType="ComboBoxItem">
             <Setter Property="Padding" Value="10,7"/>
             <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -15,12 +37,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="ItemBd" Property="Background" Value="#FFF3ED"/>
-                                <Setter Property="Foreground" Value="#C2410C"/>
+                                <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource BgAccentSoft}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource FgAccent}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBd" Property="Background" Value="#FFE8DC"/>
-                                <Setter Property="Foreground" Value="#9A3412"/>
+                                <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource BgAccentSelected}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource FgAccent}"/>
                                 <Setter Property="FontWeight" Value="SemiBold"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -30,9 +52,9 @@
         </Style>
 
         <Style x:Key="ModernComboBox" TargetType="ComboBox">
-            <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="Foreground" Value="#111827"/>
-            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderControl}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Padding" Value="12,0,32,0"/>
@@ -51,8 +73,8 @@
                                 <ToggleButton.Template>
                                     <ControlTemplate TargetType="ToggleButton">
                                         <Border x:Name="Bd"
-                                                Background="#FFFFFF"
-                                                BorderBrush="#D1D5DB"
+                                                Background="{DynamicResource BgCard}"
+                                                BorderBrush="{DynamicResource BorderControl}"
                                                 BorderThickness="1"
                                                 CornerRadius="8">
                                             <Grid>
@@ -62,7 +84,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <Path Grid.Column="1"
                                                       Data="M2,4 L7,9 L12,4"
-                                                      Stroke="#6B7280"
+                                                      Stroke="{DynamicResource TextSecondary}"
                                                       StrokeThickness="1.6"
                                                       StrokeStartLineCap="Round"
                                                       StrokeEndLineCap="Round"
@@ -72,8 +94,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#9CA3AF"/>
-                                                <Setter TargetName="Bd" Property="Background" Value="#F9FAFB"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgCardSoft}"/>
                                             </Trigger>
                                             <Trigger Property="IsChecked" Value="True">
                                                 <Setter TargetName="Bd" Property="BorderBrush" Value="#D9531E"/>
@@ -102,13 +123,13 @@
                                         MinWidth="{TemplateBinding ActualWidth}"
                                         MaxHeight="260"
                                         Margin="0,4,0,8"
-                                        Background="#FFFFFF"
-                                        BorderBrush="#E5E7EB"
+                                        Background="{DynamicResource BgCard}"
+                                        BorderBrush="{DynamicResource BorderSubtle}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="4">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.14" Color="#000000"/>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.22" Color="#000000"/>
                                     </Border.Effect>
                                     <ScrollViewer SnapsToDevicePixels="True">
                                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
@@ -122,9 +143,9 @@
         </Style>
 
         <Style x:Key="ModernEditableComboBox" TargetType="ComboBox">
-            <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="Foreground" Value="#111827"/>
-            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="Background" Value="{DynamicResource BgCard}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderControl}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -134,8 +155,8 @@
                     <ControlTemplate TargetType="ComboBox">
                         <Grid>
                             <Border x:Name="OuterBorder"
-                                    Background="#FFFFFF"
-                                    BorderBrush="#D1D5DB"
+                                    Background="{DynamicResource BgCard}"
+                                    BorderBrush="{DynamicResource BorderControl}"
                                     BorderThickness="1"
                                     CornerRadius="8">
                                 <Grid>
@@ -150,7 +171,8 @@
                                              Background="Transparent"
                                              BorderThickness="0"
                                              FontSize="13"
-                                             Foreground="#111827"
+                                             Foreground="{DynamicResource TextPrimary}"
+                                             CaretBrush="{DynamicResource TextPrimary}"
                                              Focusable="True"
                                              IsReadOnly="{TemplateBinding IsReadOnly}"/>
                                     <ToggleButton Grid.Column="1"
@@ -162,7 +184,7 @@
                                             <ControlTemplate TargetType="ToggleButton">
                                                 <Border Background="Transparent">
                                                     <Path Data="M2,4 L7,9 L12,4"
-                                                          Stroke="#6B7280"
+                                                          Stroke="{DynamicResource TextSecondary}"
                                                           StrokeThickness="1.6"
                                                           StrokeStartLineCap="Round"
                                                           StrokeEndLineCap="Round"
@@ -184,13 +206,13 @@
                                 <Border MinWidth="{TemplateBinding ActualWidth}"
                                         MaxHeight="240"
                                         Margin="0,4,0,8"
-                                        Background="#FFFFFF"
-                                        BorderBrush="#E5E7EB"
+                                        Background="{DynamicResource BgCard}"
+                                        BorderBrush="{DynamicResource BorderSubtle}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Padding="4">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.14" Color="#000000"/>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.22" Color="#000000"/>
                                     </Border.Effect>
                                     <ScrollViewer SnapsToDevicePixels="True">
                                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
@@ -211,7 +233,7 @@
         <Style x:Key="ModernMenuItem" TargetType="MenuItem">
             <Setter Property="Padding" Value="12,7"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -221,8 +243,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#FFF3ED"/>
-                                <Setter Property="Foreground" Value="#C2410C"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgAccentSoft}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource FgAccent}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -235,14 +257,14 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ContextMenu">
-                        <Border Background="#FFFFFF"
-                                BorderBrush="#E5E7EB"
+                        <Border Background="{DynamicResource BgCard}"
+                                BorderBrush="{DynamicResource BorderSubtle}"
                                 BorderThickness="1"
                                 CornerRadius="10"
                                 Padding="5"
                                 Margin="6">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.16" Color="#000000"/>
+                                <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.22" Color="#000000"/>
                             </Border.Effect>
                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                         </Border>

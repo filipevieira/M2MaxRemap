@@ -11,8 +11,8 @@
         MouseWheel="Window_MouseWheel"
         MouseEnter="Window_MouseEnter"
         MouseLeave="Window_MouseLeave">
-    <Border Background="#FFFFFF"
-            BorderBrush="#E2E5EA"
+    <Border Background="{DynamicResource BgCard}"
+            BorderBrush="{DynamicResource BorderSubtle}"
             BorderThickness="1"
             CornerRadius="12"
             Padding="14"
@@ -25,7 +25,7 @@
                 <TextBlock Text="M2MaxRemap — Perfil ativo"
                            FontSize="12"
                            FontWeight="SemiBold"
-                           Foreground="#6B7280"/>
+                           Foreground="{DynamicResource TextSecondary}"/>
                 <TextBlock Text="Scroll ↕"
                            HorizontalAlignment="Right"
                            FontSize="11"

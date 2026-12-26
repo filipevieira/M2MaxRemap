@@ -37,6 +37,7 @@ public partial class TrayPopupWindow : Window
 
     private void RefreshItems()
     {
+        bool dark = M2MaxRemap.Services.ThemeService.IsCurrentlyDark;
         var items = _app.Config.Profiles
             .Where(p => !p.IsAppSpecific)
             .Select(p =>
@@ -47,14 +48,14 @@ public partial class TrayPopupWindow : Window
                     p.Id,
                     p.Name,
                     Background = new SolidColorBrush(active
-                        ? System.Windows.Media.Color.FromRgb(255, 243, 237)
-                        : System.Windows.Media.Color.FromRgb(249, 250, 251)),
+                        ? (dark ? System.Windows.Media.Color.FromRgb(58, 34, 24) : System.Windows.Media.Color.FromRgb(255, 243, 237))
+                        : (dark ? System.Windows.Media.Color.FromRgb(36, 40, 50) : System.Windows.Media.Color.FromRgb(249, 250, 251))),
                     Foreground = new SolidColorBrush(active
-                        ? System.Windows.Media.Color.FromRgb(194, 65, 12)
-                        : System.Windows.Media.Color.FromRgb(55, 65, 81)),
+                        ? (dark ? System.Windows.Media.Color.FromRgb(251, 146, 60) : System.Windows.Media.Color.FromRgb(194, 65, 12))
+                        : (dark ? System.Windows.Media.Color.FromRgb(229, 231, 235) : System.Windows.Media.Color.FromRgb(55, 65, 81))),
                     DotBrush = new SolidColorBrush(active
                         ? System.Windows.Media.Color.FromRgb(217, 83, 30)
-                        : System.Windows.Media.Color.FromRgb(209, 213, 219)),
+                        : (dark ? System.Windows.Media.Color.FromRgb(75, 85, 99) : System.Windows.Media.Color.FromRgb(209, 213, 219))),
                     FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal
                 };
             })

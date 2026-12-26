@@ -162,6 +162,7 @@ public sealed class AppConfig
     public string ActiveManualProfileId { get; set; } = "perfil-1";
     public bool AutoSwitchByApp { get; set; } = true;
     public string Language { get; set; } = "pt-BR";
+    public string ThemeMode { get; set; } = "auto";
     public List<MouseProfile> Profiles { get; set; } = new();
 
     public static AppConfig CreateInitial()

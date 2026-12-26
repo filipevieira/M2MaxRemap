@@ -50,7 +50,13 @@ public partial class MainWindow : Window
             _selectedProfileId = p.Id;
             SyncFromConfig();
         });
+        ThemeService.ThemeChanged += dark => Dispatcher.BeginInvoke(() =>
+        {
+            WireframeImage.Source = ThemeService.GetWireframeImage(dark);
+            RenderProfileTabs();
+        });
 
+        WireframeImage.Source = ThemeService.GetWireframeImage(ThemeService.IsCurrentlyDark);
         SyncFromConfig();
     }
 
@@ -101,6 +107,7 @@ public partial class MainWindow : Window
 
     private void RenderProfileTabs()
     {
+        bool dark = ThemeService.IsCurrentlyDark;
         var tabs = _app.Config.Profiles.Select(p =>
         {
             bool selected = p.Id == _selectedProfileId;
@@ -110,14 +117,14 @@ public partial class MainWindow : Window
                 p.Name,
                 Icon = p.IsAppSpecific ? "App:" : "•",
                 TabBackground = new SolidColorBrush(selected
-                    ? Color.FromRgb(255, 243, 237)
-                    : Color.FromRgb(255, 255, 255)),
+                    ? (dark ? Color.FromRgb(58, 34, 24) : Color.FromRgb(255, 243, 237))
+                    : (dark ? Color.FromRgb(28, 31, 38) : Color.FromRgb(255, 255, 255))),
                 TabBorder = new SolidColorBrush(selected
                     ? Color.FromRgb(217, 83, 30)
-                    : Color.FromRgb(209, 213, 219)),
+                    : (dark ? Color.FromRgb(59, 66, 82) : Color.FromRgb(209, 213, 219))),
                 TabForeground = new SolidColorBrush(selected
-                    ? Color.FromRgb(194, 65, 12)
-                    : Color.FromRgb(55, 65, 81)),
+                    ? (dark ? Color.FromRgb(251, 146, 60) : Color.FromRgb(194, 65, 12))
+                    : (dark ? Color.FromRgb(229, 231, 235) : Color.FromRgb(55, 65, 81))),
                 TabFontWeight = selected ? FontWeights.SemiBold : FontWeights.Normal
             };
         }).ToList();
@@ -286,12 +293,26 @@ public partial class MainWindow : Window
 
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new SettingsWindow(_app.Config.Language) { Owner = this };
-        if (dlg.ShowDialog() == true && dlg.SelectedLanguage != _app.Config.Language)
+        var dlg = new SettingsWindow(_app.Config.Language, _app.Config.ThemeMode) { Owner = this };
+        if (dlg.ShowDialog() == true)
         {
-            _app.Config.Language = dlg.SelectedLanguage;
-            ProfileStore.Save(_app.Config);
-            SyncFromConfig();
+            bool changed = false;
+            if (dlg.SelectedLanguage != _app.Config.Language)
+            {
+                _app.Config.Language = dlg.SelectedLanguage;
+                changed = true;
+            }
+            if (dlg.SelectedTheme != _app.Config.ThemeMode)
+            {
+                _app.Config.ThemeMode = dlg.SelectedTheme;
+                ThemeService.ApplyTheme(dlg.SelectedTheme);
+                changed = true;
+            }
+            if (changed)
+            {
+                ProfileStore.Save(_app.Config);
+                SyncFromConfig();
+            }
         }
     }
 

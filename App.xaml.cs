@@ -7,6 +7,7 @@ using M2MaxRemap.Models;
 using M2MaxRemap.Native;
 using M2MaxRemap.Services;
 using M2MaxRemap.UI;
+using Microsoft.Win32;
 using WinForms = System.Windows.Forms;
 
 namespace M2MaxRemap;
@@ -39,6 +40,9 @@ public partial class App : System.Windows.Application
         }
 
         Config = ProfileStore.Load();
+        ThemeService.ApplyTheme(Config.ThemeMode);
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
+
         Engine = new RemapEngine(Config);
         Engine.ManualProfileChanged += _ => Dispatcher.Invoke(RefreshTrayMenu);
         Engine.TrayWheelSwitched += _ => Dispatcher.BeginInvoke(ShowTrayPopup);
@@ -148,8 +152,18 @@ public partial class App : System.Windows.Application
         _trayMenu.ShowMenu();
     }
 
+    private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+    {
+        if (e.Category == UserPreferenceCategory.General &&
+            Config.ThemeMode.Equals("auto", StringComparison.OrdinalIgnoreCase))
+        {
+            Dispatcher.BeginInvoke(() => ThemeService.ApplyTheme("auto"));
+        }
+    }
+
     public void ExitApp()
     {
+        SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
         Engine.Dispose();
         if (_trayIcon is not null)
         {

@@ -9,8 +9,8 @@
         ShowInTaskbar="False"
         Topmost="True"
         Deactivated="Window_Deactivated">
-    <Border Background="#FFFFFF"
-            BorderBrush="#E5E7EB"
+    <Border Background="{DynamicResource BgCard}"
+            BorderBrush="{DynamicResource BorderSubtle}"
             BorderThickness="1"
             CornerRadius="12"
             Padding="6"
@@ -27,7 +27,7 @@
                                 <Border Width="18" Height="18" CornerRadius="5" Background="#D9531E" Margin="0,0,9,0">
                                     <TextBlock Text="M2" Foreground="White" FontWeight="Bold" FontSize="8.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
-                                <TextBlock Text="Abrir M2MaxRemap" FontSize="13" FontWeight="SemiBold" Foreground="#111827" VerticalAlignment="Center"/>
+                                <TextBlock Text="Abrir M2MaxRemap" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -46,7 +46,7 @@
                             <DockPanel>
                                 <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}"
                                          VerticalAlignment="Center" Margin="4,0,10,0"/>
-                                <TextBlock Text="Remapeamento ativo" FontSize="13" Foreground="#374151" VerticalAlignment="Center"/>
+                                <TextBlock Text="Remapeamento ativo" FontSize="13" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
                             </DockPanel>
                         </Border>
                         <ControlTemplate.Triggers>
