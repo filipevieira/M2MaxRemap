@@ -17,6 +17,7 @@ public partial class App : System.Windows.Application
     private WinForms.NotifyIcon? _trayIcon;
     private MainWindow? _mainWindow;
     private TrayPopupWindow? _trayPopup;
+    private TrayMenuWindow? _trayMenu;
 
     public AppConfig Config { get; private set; } = null!;
     public RemapEngine Engine { get; private set; } = null!;
@@ -68,6 +69,8 @@ public partial class App : System.Windows.Application
         _mainWindow.Activate();
     }
 
+    public void SyncMainWindow() => _mainWindow?.SyncFromConfig();
+
     public void RefreshTrayMenu()
     {
         if (_trayIcon is null) return;
@@ -90,52 +93,6 @@ public partial class App : System.Windows.Application
             DestroyIcon(oldIcon.Handle);
             oldIcon.Dispose();
         }
-
-        var menu = new WinForms.ContextMenuStrip();
-
-        var openItem = new WinForms.ToolStripMenuItem("Abrir M2MaxRemap");
-        openItem.Font = new Font(openItem.Font, System.Drawing.FontStyle.Bold);
-        openItem.Click += (_, _) => ShowMainWindow();
-        menu.Items.Add(openItem);
-
-        var toggleItem = new WinForms.ToolStripMenuItem("Remapeamento ativo")
-        {
-            Checked = Config.RemappingEnabled,
-            CheckOnClick = true
-        };
-        toggleItem.CheckedChanged += (_, _) =>
-        {
-            Config.RemappingEnabled = toggleItem.Checked;
-            ProfileStore.Save(Config);
-            _mainWindow?.SyncFromConfig();
-        };
-        menu.Items.Add(toggleItem);
-
-        menu.Items.Add(new WinForms.ToolStripSeparator());
-
-        foreach (var profile in Config.Profiles.Where(p => !p.IsAppSpecific))
-        {
-            var item = new WinForms.ToolStripMenuItem(profile.Name)
-            {
-                Checked = profile.Id == Config.ActiveManualProfileId
-            };
-            string pid = profile.Id;
-            item.Click += (_, _) =>
-            {
-                Engine.SelectManualProfile(pid);
-                _mainWindow?.SyncFromConfig();
-                ShowTrayPopup();
-            };
-            menu.Items.Add(item);
-        }
-
-        menu.Items.Add(new WinForms.ToolStripSeparator());
-
-        var exitItem = new WinForms.ToolStripMenuItem("Sair");
-        exitItem.Click += (_, _) => ExitApp();
-        menu.Items.Add(exitItem);
-
-        _trayIcon.ContextMenuStrip = menu;
     }
 
     private void SetupTrayIcon()
@@ -150,9 +107,15 @@ public partial class App : System.Windows.Application
         {
             if (args.Button == WinForms.MouseButtons.Left)
             {
+                _trayMenu?.Hide();
                 Engine.CycleManualProfile(1);
                 _mainWindow?.SyncFromConfig();
                 ShowTrayPopup();
+            }
+            else if (args.Button == WinForms.MouseButtons.Right)
+            {
+                _trayPopup?.Hide();
+                ShowTrayMenu();
             }
         };
 
@@ -176,6 +139,15 @@ public partial class App : System.Windows.Application
         _trayPopup.ShowAndRefresh();
     }
 
+    private void ShowTrayMenu()
+    {
+        if (_trayMenu is null || !_trayMenu.IsLoaded)
+        {
+            _trayMenu = new TrayMenuWindow(this);
+        }
+        _trayMenu.ShowMenu();
+    }
+
     public void ExitApp()
     {
         Engine.Dispose();
@@ -185,6 +157,7 @@ public partial class App : System.Windows.Application
             _trayIcon.Dispose();
         }
         _trayPopup?.Close();
+        _trayMenu?.Close();
         _singleInstanceMutex?.ReleaseMutex();
         _singleInstanceMutex?.Dispose();
         Shutdown();

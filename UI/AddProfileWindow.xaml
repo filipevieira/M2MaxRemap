@@ -65,6 +65,7 @@
                     <TextBlock Text="Aplicativo aberto, navegador ou executável (.exe)"
                                FontSize="12" FontWeight="Medium" Foreground="#4B5563" Margin="0,0,0,5"/>
                     <ComboBox x:Name="RunningAppsCombo"
+                              Style="{StaticResource ModernEditableComboBox}"
                               Height="36"
                               IsEditable="True"
                               FontSize="13"

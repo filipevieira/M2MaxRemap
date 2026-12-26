@@ -365,9 +365,9 @@
                                     BorderBrush="{Binding TabBorder}"
                                     BorderThickness="1.5">
                                 <Button.ContextMenu>
-                                    <ContextMenu Tag="{Binding Id}">
-                                        <MenuItem Header="Editar perfil" Tag="{Binding Id}" Click="EditProfileTab_Click"/>
-                                        <MenuItem Header="Excluir perfil" Tag="{Binding Id}" Click="DeleteProfileTab_Click"/>
+                                    <ContextMenu Style="{StaticResource ModernContextMenu}" Tag="{Binding Id}">
+                                        <MenuItem Style="{StaticResource ModernMenuItem}" Header="Editar perfil" Tag="{Binding Id}" Click="EditProfileTab_Click"/>
+                                        <MenuItem Style="{StaticResource ModernMenuItem}" Header="Excluir perfil" Tag="{Binding Id}" Click="DeleteProfileTab_Click"/>
                                     </ContextMenu>
                                 </Button.ContextMenu>
                                 <Button.Resources>
