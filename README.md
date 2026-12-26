@@ -1,6 +1,15 @@
 # M2MaxRemap
 
+[![Release](https://img.shields.io/github/v/release/filipevieira/M2MaxRemap?color=D9531E&label=Release)](https://github.com/filipevieira/M2MaxRemap/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6)](https://github.com/filipevieira/M2MaxRemap)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4)](https://dotnet.microsoft.com/)
+
 Utilitário **portátil** para Windows criado para personalizar e remapear os botões do **Mouse Vertical Monster Airmars M2 MAX**, com troca automática de perfis por aplicativo, detecção inteligente de vídeo/streaming na aba ativa do navegador e alternância rápida pela bandeja do sistema.
+
+<p align="center">
+  <img src="docs/screenshot-main.jpg" alt="M2MaxRemap — Interface Principal" width="820"/>
+</p>
 
 ---
 
