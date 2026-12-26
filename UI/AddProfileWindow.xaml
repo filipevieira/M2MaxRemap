@@ -1,0 +1,128 @@
+<Window x:Class="M2MaxRemap.UI.AddProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Width="440"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="40"
+                            CornerRadius="12"
+                            GlassFrameThickness="0"
+                            ResizeBorderThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#D1D5DB" BorderThickness="1" Margin="8">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.18" Color="#000000"/>
+        </Border.Effect>
+        <StackPanel>
+            <Border Background="#F9FAFB" CornerRadius="12,12,0,0" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="16,10">
+                <Grid>
+                    <TextBlock x:Name="HeaderTitleText" Text="Criar novo perfil" FontSize="13.5" FontWeight="SemiBold" Foreground="#111827" VerticalAlignment="Center"/>
+                    <Button HorizontalAlignment="Right" Width="26" Height="26" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="Cancel_Click">
+                        <Path Data="M2,2 L10,10 M10,2 L2,10" Stroke="#6B7280" StrokeThickness="1.5" Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <StackPanel Margin="20,16">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <RadioButton x:Name="ManualRadio"
+                                 Content="Perfil manual (bandeja)"
+                                 IsChecked="True"
+                                 Margin="0,0,18,0"
+                                 FontSize="13"
+                                 Checked="Mode_Changed"/>
+                    <RadioButton x:Name="AppRadio"
+                                 Content="Automático por aplicativo"
+                                 FontSize="13"
+                                 Checked="Mode_Changed"/>
+                </StackPanel>
+
+                <TextBlock Text="Nome do perfil" FontSize="12" FontWeight="Medium" Foreground="#4B5563" Margin="0,0,0,5"/>
+                <TextBox x:Name="ProfileNameBox"
+                         Height="36"
+                         Padding="10,7"
+                         FontSize="13"
+                         Margin="0,0,0,12"
+                         BorderBrush="#D1D5DB"
+                         BorderThickness="1"
+                         Text="Perfil 3">
+                    <TextBox.Resources>
+                        <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                    </TextBox.Resources>
+                </TextBox>
+
+                <StackPanel x:Name="AppSelectorPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                    <TextBlock Text="Aplicativo aberto, navegador ou executável (.exe)"
+                               FontSize="12" FontWeight="Medium" Foreground="#4B5563" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="RunningAppsCombo"
+                              Height="36"
+                              IsEditable="True"
+                              FontSize="13"
+                              SelectionChanged="RunningAppsCombo_SelectionChanged"/>
+                    <TextBlock Text="Dica: escolha 'Qualquer navegador' ou um app ex.: explorer.exe"
+                               FontSize="11" Foreground="#9CA3AF" Margin="0,4,0,10"/>
+
+                    <TextBlock Text="Título da janela / site contém (opcional)"
+                               FontSize="12" FontWeight="Medium" Foreground="#4B5563" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TitleFilterBox"
+                             Height="36"
+                             Padding="10,7"
+                             FontSize="13"
+                             BorderBrush="#D1D5DB"
+                             BorderThickness="1"
+                             Margin="0,0,0,10">
+                        <TextBox.Resources>
+                            <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                        </TextBox.Resources>
+                    </TextBox>
+
+                    <CheckBox x:Name="RequireMediaCheckBox"
+                              Content="Somente quando houver mídia/vídeo tocando no Windows"
+                              FontSize="12"
+                              Foreground="#374151"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <Button Content="Cancelar"
+                            Padding="16,8"
+                            Margin="0,0,8,0"
+                            Background="#F3F4F6"
+                            Foreground="#374151"
+                            BorderBrush="#D1D5DB"
+                            BorderThickness="1"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Click="Cancel_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button x:Name="SaveProfileBtn"
+                            Content="Criar perfil"
+                            Padding="16,8"
+                            Background="#D9531E"
+                            Foreground="#FFFFFF"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="Create_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
