@@ -3,6 +3,7 @@ using System.Drawing.Drawing2D;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Interop;
 using M2MaxRemap.Models;
 using M2MaxRemap.Native;
 using M2MaxRemap.Services;
@@ -26,6 +27,7 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        System.Windows.Media.RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
 
         _singleInstanceMutex = new Mutex(true, "M2MaxRemap_SingleInstance_Mutex", out bool createdNew);
         if (!createdNew)
@@ -51,11 +53,10 @@ public partial class App : System.Windows.Application
 
         SetupTrayIcon();
 
-        _mainWindow = new MainWindow(this);
         bool startMinimized = e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
         if (!startMinimized)
         {
-            _mainWindow.Show();
+            ShowMainWindow();
         }
     }
 

@@ -40,7 +40,11 @@ public partial class MainWindow : Window
             var (proc, active) = _app.Engine.ResolveCurrentProfile();
             LiveStatusText.Text = $"Em uso: {proc} → {active.Name}";
         };
-        _liveStatusTimer.Start();
+        IsVisibleChanged += (_, _) =>
+        {
+            if (IsVisible) _liveStatusTimer.Start();
+            else _liveStatusTimer.Stop();
+        };
 
         _app.Engine.ControlTriggered += OnControlTriggered;
         _app.Engine.CopyPasteTriggered += OnCopyPasteTriggered;
