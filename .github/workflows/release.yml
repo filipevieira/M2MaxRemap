@@ -32,6 +32,8 @@ jobs:
       - name: Attach binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: ${{ contains(github.ref_name, '-') && format('M2MaxRemap {0} (Pre-release)', github.ref_name) || format('M2MaxRemap {0}', github.ref_name) }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             publish/M2MaxRemap.exe
             publish/M2MaxRemap.exe.sha256
